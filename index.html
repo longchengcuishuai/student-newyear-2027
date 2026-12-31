@@ -4,8 +4,8 @@
 <title>2027跨年祝福｜龙城崔帅老师送给同学们</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;overflow-x:hidden;background:#050816;color:#fff;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:28px 18px 40px;text-align:center}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:5;max-width:520px;margin:0 auto;padding:28px 18px 40px;text-align:center}
 .badge{display:inline-block;padding:6px 14px;border:1px solid rgba(255,205,90,.7);border-radius:999px;color:#ffd76a;font-size:13px;letter-spacing:3px;background:rgba(120,20,20,.35)}
 h1{font-size:42px;line-height:1.15;margin:16px 0 6px;background:linear-gradient(180deg,#fff6c9,#ffcf4d 55%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .sub{color:#ffe9b0;font-size:16px;line-height:1.7;margin:6px 0}
@@ -32,13 +32,14 @@ h1{font-size:42px;line-height:1.15;margin:16px 0 6px;background:linear-gradient(
 .ticket.show{display:block;transform:rotateY(0)}
 .ticket .t{font-size:23px;font-weight:900;color:#b51b1b;line-height:1.45}.ticket .d{color:#6b4a00;margin-top:8px;line-height:1.7;font-size:14px}
 .again{margin-top:12px;border:1px solid #c98a00;background:none;color:#8a5a00;border-radius:999px;padding:9px 18px}
+button,.card{position:relative;z-index:6;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 </style></head><body>
 <canvas id="sky"></canvas>
 <div class="wrap">
 <div class="badge">龙城崔帅 · 初中数学</div>
 <h1 id="title">2027 跨年夜</h1>
 <div class="sub">同学们，新年快乐！<br>愿你们眼里有光，心里有梦，笔下有力量。</div>
-<div id="count">--:--:--</div><div class="tip" id="countTip">距离 2027 年 1 月 1 日</div>
+<div id="count">🎉 2027 新年快乐 🎉</div><div class="tip" id="countTip">距离 2027 年 1 月 1 日</div>
 <button id="soundBtn">🔊 点我开启声音</button>
 <div class="tip">苹果手机请先关掉侧边静音开关，音量调大</div>
 <button id="musicBtn">🎵 新年音乐：开</button>
@@ -60,6 +61,9 @@ h1{font-size:42px;line-height:1.15;margin:16px 0 6px;background:linear-gradient(
 </div></div>
 
 <script>
+if(!Element.prototype.closest){Element.prototype.closest=function(sel){var el=this;while(el&&el.nodeType===1){if(el.matches&&el.matches(sel))return el;el=el.parentElement;}return null;};}
+if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}
+function hitBtn(e){var t=e.target;return t&&t.closest?t.closest('.card,.modal,button'):null;}
 var cv=document.getElementById('sky'),ctx=cv.getContext('2d'),W,H,parts=[],rockets=[],lanterns=[],stars=[];
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=[];for(var i=0;i<130;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.75,r:Math.random()*1.6+.4,p:Math.random()*6.28});}
 addEventListener('resize',resize);resize();
@@ -71,11 +75,11 @@ function draw(){ctx.fillStyle='rgba(5,8,24,.22)';ctx.fillRect(0,0,W,H);
 stars.forEach(function(s){ctx.globalAlpha=.5+.5*Math.sin(Date.now()/700+s.p);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();});ctx.globalAlpha=1;
 rockets=rockets.filter(function(r){r.y+=r.vy;ctx.strokeStyle=r.c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(r.x,r.y+18);ctx.lineTo(r.x,r.y);ctx.stroke();if(r.y<=r.ty){explode(r);return false;}return true;});
 parts=parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=p.decay;ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();return p.life>0;});ctx.globalAlpha=1;
-lanterns=lanterns.filter(function(l){l.y+=l.vy;l.sw+=.02;var x=l.x+Math.sin(l.sw)*18;var g=ctx.createRadialGradient(x,l.y,2,x,l.y,34);g.addColorStop(0,'rgba(255,220,120,.95)');g.addColorStop(1,'rgba(255,140,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,l.y,34,0,6.283);ctx.fill();ctx.fillStyle='#ffdf8a';ctx.beginPath();ctx.ellipse(x,l.y,15,19,0,0,6.283);ctx.fill();ctx.fillStyle='#8a3b00';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText(l.word,x,l.y+4);return l.y>-50;});
+lanterns=lanterns.filter(function(l){l.y+=l.vy;l.sw+=.02;var x=l.x+Math.sin(l.sw)*18;var g=ctx.createRadialGradient(x,l.y,2,x,l.y,34);g.addColorStop(0,'rgba(255,220,120,.95)');g.addColorStop(1,'rgba(255,140,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,l.y,34,0,6.283);ctx.fill();ctx.fillStyle='#ffdf8a';ctx.beginPath();if(ctx.ellipse)ctx.ellipse(x,l.y,15,19,0,0,6.283);else ctx.arc(x,l.y,16,0,6.283);ctx.fill();ctx.fillStyle='#8a3b00';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillText(l.word,x,l.y+4);return l.y>-50;});
 requestAnimationFrame(draw);}draw();
 setInterval(function(){launch();},900);launch();setTimeout(launch,350);setTimeout(launch,700);
-document.addEventListener('touchstart',function(e){if(e.target.closest('.card,.modal,button'))return;var t=e.touches[0];launch(t.clientX,t.clientY,true);},{passive:true});
-document.addEventListener('click',function(e){if(e.target.closest('.card,.modal,button'))return;launch(e.clientX,e.clientY,true);});
+document.addEventListener('touchstart',function(e){if(hitBtn(e))return;var t=e.touches[0];launch(t.clientX,t.clientY,true);},{passive:true});
+document.addEventListener('click',function(e){if(hitBtn(e))return;launch(e.clientX,e.clientY,true);});
 
 // countdown
 function tick(){var now=new Date(),target=new Date(2027,0,1,0,0,0),d=target-now;
@@ -115,4 +119,8 @@ document.getElementById('drawBtn').addEventListener('click',draw);
 document.getElementById('againBtn').addEventListener('click',draw);
 document.getElementById('closeBtn').addEventListener('click',function(){document.getElementById('modal').classList.remove('open');});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+
+// WeChat touch fallback: ensure taps fire
+['soundBtn','musicBtn','showBtn','drawBtn','againBtn','closeBtn'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('touchend',function(e){e.preventDefault();el.click();},{passive:false});});
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('touchend',function(e){e.preventDefault();c.click();},{passive:false});});
 </script></body></html>
